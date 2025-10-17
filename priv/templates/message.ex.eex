@@ -11,6 +11,8 @@ defmodule <%= @module %> do
 
   use Protobuf<%= @use_options %>
 
+  def __proto_source__, do: "<%= @proto_source %>"
+
   <%= if @descriptor_fun_body do %>
   def descriptor do
     # credo:disable-for-next-line

@@ -58,7 +58,8 @@ defmodule Protobuf.Protoc.Generator.Message do
            descriptor_fun_body: descriptor_fun_body,
            transform_module: ctx.transform_module,
            extensions: extensions,
-           module_doc?: ctx.include_docs?
+           module_doc?: ctx.include_docs?,
+           proto_source: ctx.proto_source
          )
        )}
 

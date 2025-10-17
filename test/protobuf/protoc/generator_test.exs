@@ -171,5 +171,40 @@ defmodule Protobuf.Protoc.GeneratorTest do
       assert {nil, [%CodeGeneratorResponse.File{} = file]} = Generator.generate(ctx, desc)
       assert file.content =~ "defmodule MyService.Service do"
     end
+
+    test "adds source trace to message module" do
+      ctx = %Context{
+        package_prefix: "myapp",
+        global_type_mapping: %{
+          "name.proto" => %{".myapp.Foo" => %{type_name: "Myapp.Foo"}}
+        }
+      }
+
+      desc = %Google.Protobuf.FileDescriptorProto{
+        name: "name.proto",
+        message_type: [%Google.Protobuf.DescriptorProto{name: "Foo"}]
+      }
+
+      assert {nil, [%CodeGeneratorResponse.File{} = file]} = Generator.generate(ctx, desc)
+
+      assert file.content =~ "def __proto_source__, do: \"name.proto\""
+    end
+
+    test "adds source trace to service module" do
+      ctx = %Context{
+        package: "foo",
+        plugins: ["grpc"],
+        global_type_mapping: %{"name.proto" => %{}, "my_dep" => %{}}
+      }
+
+      desc = %Google.Protobuf.FileDescriptorProto{
+        name: "name.proto",
+        dependency: ["my_dep"],
+        service: [%Google.Protobuf.ServiceDescriptorProto{name: "my_service"}]
+      }
+
+      assert {nil, [%CodeGeneratorResponse.File{} = file]} = Generator.generate(ctx, desc)
+      assert file.content =~ "def __proto_source__, do: \"name.proto\""
+    end
   end
 end

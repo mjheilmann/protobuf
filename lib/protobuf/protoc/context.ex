@@ -50,7 +50,10 @@ defmodule Protobuf.Protoc.Context do
 
             # Current comment path. The locations are encoded into with a joining "."
             # character. E.g. "4.2.3.0"
-            current_comment_path: ""
+            current_comment_path: "",
+
+            # source proto file name
+            proto_source: ""
 
   @spec custom_file_options_from_file_desc(t(), Google.Protobuf.FileDescriptorProto.t()) :: t()
   def custom_file_options_from_file_desc(ctx, desc)

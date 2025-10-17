@@ -39,7 +39,8 @@ defmodule Protobuf.Protoc.Generator.Service do
          methods: methods,
          descriptor_fun_body: descriptor_fun_body,
          version: Util.version(),
-         module_doc?: ctx.include_docs?
+         module_doc?: ctx.include_docs?,
+         proto_source: ctx.proto_source
        )
      )}
   end
